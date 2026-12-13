@@ -49,8 +49,7 @@ jobs:
           COMPOSE_PARALLEL_LIMIT=2 docker compose up -d --build
       - name: Test through Nginx and the gateway
         run: |
-          docker compose exec -T course-service ffmpeg -loglevel error -f lavfi -i color=size=160x120:rate=5 -t 1 -c:v libx264 -movflags frag_keyframe+empty_moov -f mp4 pipe:1 > "$RUNNER_TEMP/lesson.mp4"
-          SMOKE_VIDEO_PATH="$RUNNER_TEMP/lesson.mp4" SMOKE_VNPAY_KEY="$VNPAY_SECRET_KEY" python3 scripts/smoke.py
+          SMOKE_VIDEO_PATH="docs/demo/gioi-thieu.mp4" SMOKE_VNPAY_KEY="$VNPAY_SECRET_KEY" python3 scripts/smoke.py
       - name: Verify database privileges and migrations
         run: |
           docker compose exec -T mysql sh -eu -c '

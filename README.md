@@ -2,6 +2,8 @@
 
 Website bán và học khóa tiếng Anh dành cho học viên, giảng viên và quản trị viên. Dự án môn Quản lý dự án kế thừa hệ thống SOA của nhóm. Đợt cải tiến tập trung vào hành trình tìm lớp → ghi danh → học bài, khả năng dựng lại môi trường và kiểm tra từng bản thay đổi.
 
+![Danh mục English Course với lớp mẫu đã duyệt](docs/demo/danh-muc.webp)
+
 ## Chạy trên máy cá nhân
 
 Cần Docker Engine hoặc Docker Desktop với Compose **2.20 trở lên** (hỗ trợ `include`), Bash/sh và OpenSSL. Trên Windows có thể chạy các lệnh dưới trong WSL hoặc Git Bash. Chạy từ thư mục chứa README này. Lần build đầu cần Internet để tải image, Maven và npm. Stack gồm tám JVM, nên cấp khoảng 6 GB RAM cho Docker để chạy thử.
@@ -28,6 +30,8 @@ docker compose start
 ```
 
 ### Demo qua giao diện
+
+Repo có sẵn một bài đọc ngắn và phiếu luyện tập để nhóm có thể thử trên bản cài mới. [Video giới thiệu bản thân](docs/demo/gioi-thieu.mp4) · [Phiếu luyện tập](docs/demo/tu-gioi-thieu.txt)
 
 1. Đăng ký tài khoản **Giáo viên**, đăng nhập, vào **Quản lý khóa học** và tạo khóa. Đặt học phí bằng 0 để demo trọn luồng tại máy. Trong trang chỉnh sửa, thêm chương và video MP4. Course Service dùng FFmpeg/FFprobe để tạo playlist HLS.
 2. Đăng nhập tài khoản quản trị đã cấu hình, vào **Quản lý khóa học** và duyệt khóa. Khóa được duyệt mới xuất hiện trong danh mục công khai.
